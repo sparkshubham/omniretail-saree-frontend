@@ -99,9 +99,10 @@ export function App() {
             <Route path="orders/:id" element={<StoreOrderDetailPage />} />
             <Route path="orders/:id/pay" element={<StoreOrderDetailPage />} />
           </Route>
+          <Route path="*" element={<StoreHomePage />} />
         </Route>
         <Route path="/" element={<Navigate to="/login" replace />} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

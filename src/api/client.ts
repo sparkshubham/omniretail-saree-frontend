@@ -1,7 +1,17 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import type { ApiSuccess } from '@/types/api';
 
-const baseURL = import.meta.env.VITE_API_URL || '/api/v1';
+function resolveApiBaseUrl(): string {
+  if (typeof window !== 'undefined') {
+    const { hostname } = window.location;
+    if (hostname === 'omniretail-saree-frontend.vercel.app' || hostname.endsWith('.vercel.app')) {
+      return '/api/v1';
+    }
+  }
+  return import.meta.env.VITE_API_URL || '/api/v1';
+}
+
+const baseURL = resolveApiBaseUrl();
 
 export const api = axios.create({
   baseURL,
